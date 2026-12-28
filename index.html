@@ -2790,7 +2790,7 @@ function humanDirs(e){if(!e||e.isBot)return [];if(e.ctl==="net")return [e.netDir
 /* 그 방향으로 실제로 나아갈 수 있나(모퉁이 보정 포함). 제자리 정렬만 되는 방향은 '못 감'으로 본다. */
 function canGo(e,dir){const v=DV[dir];if(!v)return false;const horiz=v[0]!==0,sgn=horiz?v[0]:v[1],along=horiz?e.px:e.py,cross=horiz?e.py:e.px,c=Math.round(along),near=Math.round(cross);
  const ahead=t=>horiz?walkable(c+sgn,t,e):walkable(t,c+sgn,e);if(sgn*(c-along)>CFG.EPS)return true;if(ahead(near))return true;
- const far=cross>near?near+1:near-1;return Math.abs(cross-near)>CFG.EPS&&Math.abs(cross-far)<1&&ahead(far)&&(horiz?walkable(c,far,e):walkable(far,c,e));}
+ const far=cross>near?near+1:near-1;return Math.abs(cross-near)>=CFG.CORNER_MIN&&Math.abs(cross-far)<1&&ahead(far)&&(horiz?walkable(c,far,e):walkable(far,c,e));}
 function moveHuman(e,dt){const dirs=humanDirs(e).map(x=>e.revT>0?OPP[x]:x);const d=dirs.length<2?dirs[0]||null:dirs.find(x=>canGo(e,x))||dirs[0];e.inDir=d;moveEntity(e,d,dt);}
 function keyActions(code){const out=[];for(const [ctl,s] of activeSchemes())for(const act of ["bomb","item"])if(s[act].includes(code))out.push([ctl,act]);return out;}
 /* 아이템 키 하나로 바늘·순간이동을 상황에 맞게 쓴다(갇힘 = 바늘). 터치·정보판 버튼은 각각 따로 부른다. */
